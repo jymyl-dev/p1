@@ -8,6 +8,9 @@ if (!connectionString) {
   throw new Error("DATABASE_URL environment variable is not set");
 }
 
-const client = postgres(connectionString);
+const client = postgres(connectionString, {
+  prepare: false,
+  connection: { options: "-c role=service_role" },
+});
 
 export const db = drizzle(client, { schema });

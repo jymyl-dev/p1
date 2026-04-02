@@ -337,3 +337,30 @@ export const dayTypeMultipliers = pgTable("day_type_multipliers", {
   overtimeMultiplier: numeric("overtime_multiplier", { precision: 5, scale: 4 }).notNull(),
   effectiveYear: integer("effective_year").notNull(),
 });
+
+// ---------------------------------------------------------------------------
+// 1.7 Audit Log
+// ---------------------------------------------------------------------------
+
+export const AUDIT_ACTIONS = [
+  "payroll_computed",
+  "payroll_approved",
+  "payroll_marked_paid",
+  "loan_created",
+  "loan_cancelled",
+  "employee_created",
+  "employee_updated",
+] as const;
+
+export type AuditAction = (typeof AUDIT_ACTIONS)[number];
+
+export const auditLogs = pgTable("audit_logs", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  accountId: uuid("account_id").references(() => accounts.id),
+  userId: uuid("user_id").references(() => users.id),
+  action: text("action", { enum: AUDIT_ACTIONS }).notNull(),
+  entityType: text("entity_type").notNull(),
+  entityId: uuid("entity_id"),
+  metadata: text("metadata"), // JSON string for extra context
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});

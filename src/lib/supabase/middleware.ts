@@ -25,13 +25,21 @@ export async function updateSession(
     },
   );
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-
   // Public routes that don't require authentication
   const publicPaths = ["/login"];
   const isPublicPath = publicPaths.some((path) => request.nextUrl.pathname.startsWith(path));
+
+  let user = null;
+  try {
+    const { data } = await supabase.auth.getUser();
+    user = data.user;
+  } catch {
+    // Auth service unreachable — allow public paths, redirect others to login
+    if (isPublicPath) return supabaseResponse;
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    return NextResponse.redirect(url);
+  }
 
   if (!user && !isPublicPath) {
     const url = request.nextUrl.clone();

@@ -1,17 +1,17 @@
+import Image from "next/image";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { LoginForm } from "./login-form";
 
 export default function LoginPage(): React.JSX.Element {
   return (
     <div className="flex min-h-screen items-center justify-center">
       <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>Payroll System</CardTitle>
+        <CardHeader className="justify-items-center">
+          <Image src="/savvyjet-logo.png" alt="SavvyJets" width={120} height={120} className="mb-2" />
           <CardDescription>Sign in to your account</CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground text-sm">
-            Login form will be implemented in Phase 2.
-          </p>
+          <LoginForm />
         </CardContent>
       </Card>
     </div>
